@@ -21,9 +21,9 @@
 <input id="chat-message-submit" type="button" value="Add Card">
 </div>
 <div class="auto-deck-build">
-    <div id="warlord-card" class="poster-card"><img id="Nazdreg" src="/static/images/CardImages/Cardback.jpg" class="db-image"></div>
-    <div id="synapse-card" class="poster-card"><img id="Cardback" src="/static/images/CardImages/Cardback.jpg" class="db-image"></div>
-    <div id="pledge-card" class="poster-card" onclick="removePledge();"><img id="EmptyPledge" src="/static/images/CardImages/Cardback.jpg" class="db-image"></div>
+    <div id="warlord-card" class="poster-card"><img id="Nazdreg" src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/Cardback.png" class="db-image"></div>
+    <div id="synapse-card" class="poster-card"><img id="Cardback" src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/Cardback.png" class="db-image"></div>
+    <div id="pledge-card" class="poster-card" onclick="removePledge();"><img id="EmptyPledge" src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/Cardback.png" class="db-image"></div>
     <div id="details">Details<br>
         <label for="name-deck">Name:</label>
         <input id="name-deck" type="search" size="28"><br>
@@ -129,7 +129,7 @@
         if (pledge_name !== "EmptyPledge") {
             cardCount = cardCount - 1;
             e.id = "EmptyPledge";
-            e.src = "/static/images/CardImages/Cardback.jpg";
+            e.src = "https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/Cardback.png";
         }
         updateCardCount();
     }
@@ -265,14 +265,12 @@
                 current_deck_amount += 1;
                 var message = "";
                 var cardName = split_data[2].split(' ').join('_');
-                var route_text = "/static/images/CardImages/" + cardName + ".jpg";
+                var route_text = "https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/" + cardName + ".png";
                 message = `<div class=saved-deck-box id="` + split_data[1] + `-container">`;
                 message += `<img src=` + route_text + ` alt=` + route_text + ` class="Card-saved-box" />`;
                 message += `<p>` + split_data[1] + `</p>`;
                 message += `</div>`;
-                message += `<button id="` + split_data[1] + `" onclick="loadSavedDeck(this.id)">
-                Load Deck
-                </button>`;
+                message += `<button id="` + split_data[1] + `" onclick="loadSavedDeck(this.id)">Load Deck</button>`;
                 message += `<button id="` + split_data[1] + `-delete" onclick="deleteSavedDeck(this.id)">
                 Delete Deck
                 </button>`;
@@ -284,11 +282,11 @@
                 document.getElementById("attachment-cards").innerHTML = `Attachments`;
                 document.getElementById("support-cards").innerHTML = `Supports`;
                 var warlordName = split_data[1];
-                route = "/static/images/CardImages/" + warlordName.split(' ').join('_') + ".jpg";
+                var route = "https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/" + warlordName.split(' ').join('_') + ".png";
                 notCheckedAlly();
                 document.getElementById('warlord-card').innerHTML = `<img id=` + warlordName.split(' ').join('_') + ` src=` + route + ` class="db-image">`
-                document.getElementById('synapse-card').innerHTML = `<img id="Cardback" src="/static/images/CardImages/Cardback.jpg" class="db-image">`
-                document.getElementById('pledge-card').innerHTML = `<img id="EmptyPledge" src="/static/images/CardImages/Cardback.jpg" class="db-image">`
+                document.getElementById('synapse-card').innerHTML = `<img id="Cardback" src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/Cardback.png" class="db-image">`
+                document.getElementById('pledge-card').innerHTML = `<img id="EmptyPledge" src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/Cardback.png" class="db-image">`
                 cardCount = 8;
                 updateCardCount();
             } else if (split_data[0] === "SS") {
@@ -316,13 +314,13 @@
                 }
             } else if (split_data[0] === "Synapse"){
                 var synapseName = split_data[1].split(' ').join('_');
-                route = "/static/images/CardImages/" + synapseName + ".jpg";
+                var route = "https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/" + synapseName + ".png";
                 document.getElementById('synapse-card').innerHTML = `<img id=` + synapseName + ` src=` + route + ` class="db-image">`
             } else if (split_data[0] === "Pledge") {
                 var pledgeName = split_data[1].split(' ').join('_');
                 cardCount = cardCount + 1;
                 updateCardCount();
-                route = "/static/images/CardImages/" + pledgeName + ".jpg";
+                var route = "https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/" + pledgeName + ".png";
                 document.getElementById('pledge-card').innerHTML = `<img id=` + pledgeName + ` src=` + route + ` class="db-image">`
             } else if (split_data[0] === "Army"){
                 var cardName = split_data[1];
